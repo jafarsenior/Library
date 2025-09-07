@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Kutubxona - Kitoblar Dunyosi</title>
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📚 Online Kutubxona</h1>
+            <p>Kitoblar dunyosiga xush kelibsiz!</p>
+        </div>
+
+        <div class="navigation">
+            <button class="nav-btn active" onclick="showSection('library')">Kutubxona</button>
+            <button class="nav-btn" onclick="showSection('add-book')">Kitob Qo'shish</button>
+            <button class="nav-btn" onclick="showSection('search')">Qidiruv</button>
+        </div>
+
+        <!-- Kutubxona bo'limi -->
+        <div id="library" class="section active">
+            <h2 style="text-align: center; margin-bottom: 20px; color: #333;">📖 Kitoblar Kolleksiyasi</h2>
+            <div class="books-grid" id="booksGrid">
+                <div class="no-books">
+                    Hozircha kitoblar yo'q. Yangi kitob qo'shish uchun yuqoridagi tugmani bosing!
+                </div>
+            </div>
+        </div>
+
+        <!-- Kitob qo'shish bo'limi -->
+        <div id="add-book" class="section">
+            <h2 style="text-align: center; margin-bottom: 30px; color: #333;">➕ Yangi Kitob Qo'shish</h2>
+            <form onsubmit="addBook(event)">
+                <div class="form-group">
+                    <label class="form-label" for="bookTitle">Kitob nomi:</label>
+                    <input type="text" id="bookTitle" class="form-input" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="bookAuthor">Muallif:</label>
+                    <input type="text" id="bookAuthor" class="form-input" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="bookContent">Kitob matni:</label>
+                    <textarea id="bookContent" class="form-textarea" placeholder="Kitobning to'liq matnini kiriting..." required></textarea>
+                </div>
+                <div style="text-align: center;">
+                    <button type="submit" class="btn btn-primary" style="padding: 15px 30px; font-size: 16px;">
+                        Kitobni Saqlash
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Qidiruv bo'limi -->
+        <div id="search" class="section">
+            <h2 style="text-align: center; margin-bottom: 30px; color: #333;">🔍 Kitob Qidiruv</h2>
+            <div class="search-container">
+                <input type="text" id="searchInput" class="search-input" placeholder="Kitob nomini kiriting..." oninput="searchBooks()">
+            </div>
+            <div class="books-grid" id="searchResults">
+                <div class="no-books">
+                    Qidiruv uchun yuqorida kitob nomini kiriting
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Kitob o'qish modali -->
+    <div id="bookModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <div class="reader-container">
+                <div class="reader-title" id="readerTitle"></div>
+                <div class="reader-content" id="readerContent"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="./js/main.js"></script>
+</body>
+</html>
